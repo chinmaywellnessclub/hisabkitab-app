@@ -1,0 +1,5 @@
+import { Sparkles } from 'lucide-react';
+import { SettingsMenu } from '@/components/settings/settings-menu';
+import { useStore } from '@/components/store-provider';
+import { initials } from '@/lib/hisab';
+export function ShopHeader({greeting}:{greeting:string}){const {data}=useStore();return <header className="green-bg relative h-[208px] overflow-hidden rounded-b-[36px] px-6 pt-7 text-white"><div className="header-circle"/><div className="relative mb-6 flex items-center justify-between"><span className="flex items-center gap-1.5 text-[10px] font-semibold tracking-[.14em] text-white/70"><Sparkles size={12}/> HISAB KITAB</span><span className="rounded-full border border-white/20 px-2 py-0.5 text-[9px] font-semibold text-white/70">Aapki dukaan, aapka hisab</span></div><div className="relative flex items-center gap-3"><div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-white/15 text-xl font-bold">{initials(data.shop.name)}</div><div className="flex-1"><p className="mb-0.5 text-[13px] text-white/80">{greeting}</p><h1 className="text-[22px] font-extrabold tracking-tight">{data.shop.name}</h1></div><SettingsMenu/></div></header>}

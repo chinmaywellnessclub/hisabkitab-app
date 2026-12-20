@@ -1,0 +1,10 @@
+import { Search, UserRoundPlus, Footprints, ChevronRight } from 'lucide-react';
+import { useState } from 'react';
+import { useStore } from '@/components/store-provider';
+import { initials } from '@/lib/hisab';
+export function CustomerStep({onSelect,onAdd}:{onSelect:(id:string|null)=>void;onAdd:()=>void}) {
+ const {data}=useStore(); const [search,setSearch]=useState('');const [tapped,setTapped]=useState('');
+ function choose(id:string){if(tapped)return;setTapped(id);setTimeout(()=>onSelect(id),140);}
+ const customers=data.customers.filter(c=>c.name.toLowerCase().includes(search.toLowerCase()));
+ return <section className="page-content"><div className="grid grid-cols-2 gap-3 mb-7"><button onClick={onAdd} className="customer-choice green-bg text-white"><span className="choice-icon bg-white/20"><UserRoundPlus size={26}/></span><b>Naya Customer</b><small>Naam & WhatsApp jodein</small></button><button onClick={()=>onSelect(null)} className="customer-choice panel"><span className="choice-icon bg-secondary text-muted-foreground"><Footprints size={26}/></span><b>Walk-in</b><small className="text-muted-foreground">Bina naam ke bill</small></button></div><div className="mb-3 flex justify-between items-center"><h2 className="section-label">CUSTOMERS</h2><span className="count-badge">{data.customers.length}</span></div><div className="relative mb-4"><Search size={18} className="absolute left-4 top-4 text-muted-foreground"/><input className="field pl-11" placeholder="Customer khojein..." aria-label="Customer khojein" value={search} onChange={e=>setSearch(e.target.value)}/></div><div className="panel divide-y overflow-hidden">{customers.map((c,i)=><button key={c.id} className={`customer-row ${tapped===c.id?'tapped':''}`} onClick={()=>choose(c.id)}><span className={`customer-avatar avatar-${i%4}`}>{initials(c.name)}</span><b className="flex-1 text-left text-sm">{c.name}</b><ChevronRight size={19} className="text-muted-foreground"/></button>)}{!customers.length&&<p className="p-8 text-center text-xs text-muted-foreground">Koi customer nahi mila. Naya Customer jodein.</p>}</div></section>;
+}

@@ -1,0 +1,4 @@
+import { Check } from 'lucide-react';
+import { useStore } from '@/components/store-provider';
+import { Dialog, DialogContent, DialogTitle, DialogDescription } from '@/components/ui/dialog';
+export function SuccessNotice(){const {notice,dismiss}=useStore();return <Dialog open={Boolean(notice)} onOpenChange={dismiss}><DialogContent className="!max-w-[340px] !rounded-[28px] !border-0 !bg-white !p-7 text-center"><div className="relative mx-auto mb-2"><div className="success-badge"><Check size={43} strokeWidth={3}/></div>{Array.from({length:8},(_,i)=><i key={i} className="confetti" style={{left:`${i*13-4}px`,top:`${i%3*8}px`,background:i%2?'#17916A':'#E4941B',animationDelay:`${i*30}ms`}}/>)}</div><DialogTitle className="!text-lg !font-bold">{notice}</DialogTitle><DialogDescription className="text-muted-foreground">Hisab bilkul sahi!</DialogDescription><button onClick={dismiss} className="primary-button mt-3 w-full">Theek hai</button></DialogContent></Dialog>}

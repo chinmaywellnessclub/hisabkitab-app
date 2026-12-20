@@ -1,0 +1,3 @@
+import { RefreshCw, Cloud } from 'lucide-react';
+import { useStore } from '@/components/store-provider';
+export function StoreStatus(){const {loading,error,reload,demo}=useStore();if(!loading&&!error)return null;return <div role="status" className="fixed left-1/2 top-3 z-40 flex w-[calc(100%_-_32px)] max-w-[420px] -translate-x-1/2 items-center gap-2 rounded-2xl border bg-white px-4 py-3 text-xs shadow-lg">{error?<><p className="flex-1 text-destructive">{error}</p><button aria-label="Dobara try karein" onClick={()=>void reload()} className="flex h-10 w-10 items-center justify-center text-primary"><RefreshCw size={18}/></button></>:<><Cloud size={17} className="text-primary"/><span>{demo?'Rukiye...':'Dukaan ka data load ho raha hai...'}</span></>}</div>}

@@ -1,0 +1,15 @@
+import { useState } from 'react';
+import { useLiveNow } from '@/hooks/use-live-now';
+import { Link,useSearchParams } from 'react-router';
+import { Search, Plus, ReceiptText } from 'lucide-react';
+import { useStore } from '@/components/store-provider';
+import { BillList } from '@/components/bill-list';
+import { money,dateKey } from '@/lib/hisab';
+import { dashboardStats } from '@/lib/dashboard';
+export function AllBills({now:initial}:{now:string}){
+ const now=useLiveNow(initial);
+ const {data}=useStore();const [params]=useSearchParams();const customer=params.get('customer');const [search,setSearch]=useState('');const [mode,setMode]=useState('All');const [period,setPeriod]=useState(customer?'All':'Today');const [from,setFrom]=useState(dateKey(now));const [to,setTo]=useState(dateKey(now));
+ const dated=period==='All'?data.bills:period==='Custom'?data.bills.filter(b=>dateKey(b.created_at)>=from&&dateKey(b.created_at)<=to):dashboardStats(data,period,now).bills;
+ const bills=dated.filter(b=>(mode==='All'||b.payment_mode===mode)&&(!customer||b.customer_id===customer)&&(b.bill_no+' '+(data.customers.find(c=>c.id===b.customer_id)?.name||'Walk-in')).toLowerCase().includes(search.toLowerCase())).slice().sort((a,b)=>b.created_at.localeCompare(a.created_at));
+ return <section className="page-content"><div className="mb-4 flex gap-2 overflow-x-auto pb-1">{(customer?['All','Today','Yesterday','7 Days','Month','Custom']:['Today','Yesterday','7 Days','Month','Custom']).map(p=><button key={p} onClick={()=>setPeriod(p)} aria-pressed={period===p} className={`chip shrink-0 ${period===p?'selected':''}`}>{p}</button>)}</div>{period==='Custom'&&<div className="mb-4 grid grid-cols-2 gap-3"><div><label htmlFor="bill-from" className="field-label">Se</label><input id="bill-from" type="date" className="field !px-2" value={from} onChange={e=>setFrom(e.target.value)}/></div><div><label htmlFor="bill-to" className="field-label">Tak</label><input id="bill-to" type="date" className="field !px-2" min={from} value={to} onChange={e=>setTo(e.target.value)}/></div>{from>to&&<p role="alert" className="col-span-2 text-xs text-destructive">Sahi date range chunein.</p>}</div>}<div className="panel mb-5 flex items-center justify-between p-5"><div><p className="text-xs text-muted-foreground">{bills.length} bills ka hisab</p><p className="number mt-1 text-2xl">{money(bills.reduce((s,b)=>s+b.total,0))}</p></div><span className="icon-chip purple"><ReceiptText size={25}/></span></div><div className="relative"><Search size={18} className="absolute left-4 top-4 text-muted-foreground"/><input className="field pl-11" placeholder="Bill ya customer khojein..." aria-label="Bill khojein" value={search} onChange={e=>setSearch(e.target.value)}/></div><div className="my-4 flex gap-2 overflow-x-auto">{['All','Cash','Card','UPI','Udhari','Split'].map(m=><button key={m} onClick={()=>setMode(m)} className={`chip shrink-0 ${mode===m?'selected':''}`}>{m}</button>)}</div><BillList bills={bills}/><Link to="/new-bill" className="primary-button mt-5"><Plus size={18}/>Naya Bill Banayein</Link></section>;
+}

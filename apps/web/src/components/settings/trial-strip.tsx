@@ -1,0 +1,5 @@
+import { useEffect,useState } from 'react';
+import { Clock3 } from 'lucide-react';
+import { useStore } from '@/components/store-provider';
+import { PlanSheet } from '@/components/settings/plan-sheet';
+export function TrialStrip(){const {data}=useStore();const [now,setNow]=useState<number|null>(null);const [open,setOpen]=useState(false);useEffect(()=>{setNow(Date.now());const timer=setInterval(()=>setNow(Date.now()),60000);return ()=>clearInterval(timer);},[]);const start=Date.parse(data.shop.trial_started_at);const days=now===null?null:Number.isFinite(start)?Math.max(0,Math.min(7,Math.ceil((start+7*86400000-now)/86400000))):7;return <><div className={`trial-strip ${days===0?'expired':''}`}><Clock3 size={19}/><p className="flex-1 text-[12px] font-semibold">{data.shop.is_active?'Dukaan active hai':days===null?'Trial ka hisab...':days===0?'Trial khatam – Activate karein':`Free trial: ${days} din baaki`}</p><button onClick={()=>setOpen(true)} className="trial-activate">{data.shop.is_active?'Dekhein':'Activate'}</button></div><PlanSheet open={open} onClose={()=>setOpen(false)}/></>}

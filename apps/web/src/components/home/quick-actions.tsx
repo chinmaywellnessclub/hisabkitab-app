@@ -1,0 +1,4 @@
+import { ArrowRight, ReceiptText } from 'lucide-react';
+import { Link } from 'react-router';
+import { TrialStrip } from '@/components/settings/trial-strip';
+export function QuickActions(){return <section className="mx-5 mt-5"><Link to="/new-bill" className="orange-bg flex items-center gap-3 rounded-[24px] px-4 py-5 text-white shadow-[0_8px_20px_#DB891B28]"><div className="flex h-[60px] w-[60px] shrink-0 items-center justify-center rounded-[19px] border border-white/15 bg-white/20"><ReceiptText size={32} strokeWidth={1.75}/></div><div className="flex-1"><h2 className="text-[22px] font-extrabold leading-tight tracking-tight">Naya Bill Banayein</h2><p className="mt-1.5 text-[10px] text-white/85">Customer → Products → Payment</p></div><span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-white/20"><ArrowRight size={19}/></span></Link><TrialStrip/></section>}

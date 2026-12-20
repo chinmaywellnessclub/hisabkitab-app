@@ -1,0 +1,14 @@
+export type Product = {id:string;name:string;emoji_image:string;unit:string;sell_price:number;purchase_price:number;stock_qty:number;low_stock_limit:number;bg_color:string;created_at:string};
+export type Customer = {id:string;name:string;whatsapp:string;address?:string;created_at:string};
+export type BillItem = {product_id:string;name:string;unit:string;qty:number;rate:number;purchase_rate:number;amount:number};
+export type Bill = {id:string;bill_no:string;customer_id:string|null;items:BillItem[];subtotal:number;discount_type:string;discount_value:number;total:number;payment_mode:string;split:{cash:number;card:number;upi:number;udhari:number};cash_received:number;change_returned:number;profit:number;created_at:string};
+export type Ledger = {id:string;customer_id:string;type:string;amount:number;mode:string;note:string;bill_no:string;balance_after:number;created_at:string};
+export type Shop = {id:string;name:string;address:string;owner_phone:string;upi_id:string;upi_name:string;trial_started_at:string;is_active:boolean;bill_footer?:string;low_stock_default?:number;last_backup_at?:string};
+export type StoreData = {shop:Shop;products:Product[];customers:Customer[];bills:Bill[];ledger:Ledger[]};
+export const money = (value:number) => '₹'+new Intl.NumberFormat('en-IN',{maximumFractionDigits:2}).format(value);
+export const initials = (name:string) => name.split(' ').filter(Boolean).slice(0,2).map(n=>n[0]).join('').toUpperCase();
+export const todayKey = () => new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Kolkata',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
+export const dateKey = (date:string) => new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Kolkata',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date(date));
+export const timeText = (date:string) => new Intl.DateTimeFormat('en-IN',{timeZone:'Asia/Kolkata',hour:'numeric',minute:'2-digit',hour12:true}).format(new Date(date));
+export const balance = (data:StoreData,id?:string) => Math.round(data.ledger.filter(l=>!id||l.customer_id===id).reduce((s,l)=>s+l.amount,0)*100)/100;
+export const socialImage = 'https://images.hostinger.com/a49cf324-3fed-4941-84cd-ec363784fcfd/22816b21-e149-4f00-ae1c-9b69ff7009e2.png';
